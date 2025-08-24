@@ -1,0 +1,749 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredericka+the+Great&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Satisfy&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Diplomata&family=Neonderthaw&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Volkhov:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Special+Elite&display=swap');
+
+:root{
+    --dark-color: purple;
+    --light-color:white;
+    --large-font-size:6.5rem;
+    --dark-theme:#8F87F1;
+    --border-shape-odd:0 50px 50px 0;
+    --border-shape-even:50px 0px 0px 50px;
+    --card-color:#EFB036;
+    --card-shadow:2px 2px 20px #3B6790;
+    --font-family-section: "Fredericka the Great", serif;
+    --font-weight-section: 400;
+    --font-style-section: normal;
+}
+
+*{
+    padding: 0px;
+    margin: 0px;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+a{
+    text-decoration: none;
+    color: black;
+}
+
+h1.section_heading{
+    font-family: "Volkhov", serif;
+    font-weight: 700;
+    font-style: normal;
+    font-size: calc(var(--large-font-size) - 3rem);
+    padding: 10px;
+    text-shadow: 2px 2px 5px white;
+}
+
+h2.heading{
+    font-family: var(--font-family-section);
+    font-weight: var(--font-weight-section);
+    font-style: var(--font-style-section);
+    font-size: calc(var(--large-font-size) - 1rem);
+}
+
+.navbar{
+    /* border: 1px solid black; */
+    position: sticky;
+    top: 0px;
+    z-index: 1;
+    background-color: rgb(255, 201, 176,0.7);
+    backdrop-filter: blur(10px);
+    padding: 7px;
+}
+
+.navbar ul{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 10px;
+}
+
+.navbar ul li{
+    list-style: none;
+}
+
+.navbar ul li a{
+    font-family: "Special Elite", system-ui;
+    font-weight: 700;
+    font-style: normal;
+    font-size: calc(var(--large-font-size) - 5rem);
+}
+
+/* BANNER PART */
+.banner{
+    width: 100%;
+    height: 90vh;
+}
+
+.banner::after{
+    content: "";
+    width: 0;
+    height: 90vh;
+    background-color: var(--dark-color);
+    position: absolute;
+    right: 0px;
+    animation: right-in 2s ease-in forwards;
+    z-index: -1;
+}
+
+@keyframes right-in{
+    0%{
+        width: 0vw;
+    }
+
+    100%{width: 50vw;}
+}
+
+.banner h1{
+    position: absolute;
+    left: 30vw;
+    font-size: calc(var(--large-font-size) + 2rem)
+}
+
+.banner p{
+    font-size: calc(var(--large-font-size) - 4rem);
+    position: absolute;
+    top: 40%;
+    left: 20%;
+    overflow: hidden;
+}
+
+.banner ul {
+    padding: 10px;
+    position: relative;
+    top: 48%;
+    padding: 0px;
+    margin: 0px;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
+
+.banner ul li{
+    list-style: none;
+    animation: appear-in 5s infinite;
+    position: absolute;
+    font-size: calc(var(--large-font-size) - 3rem);
+    font-weight: bolder;
+    opacity: 0;
+}
+
+@keyframes appear-in{
+    0%{
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+    25%{
+        opacity: 0;
+        transform: translateY(15px) scale(0.97);
+    }
+    50%{
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    75%{
+        opacity: 0;
+        transform: translateY(5px);
+    }
+    100%{
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.banner ul li:nth-child(1) { animation-delay: 2s; }
+.banner ul li:nth-child(2) { animation-delay: 4s; }
+.banner ul li:nth-child(3) { animation-delay: 6s; }
+.banner ul li:nth-child(4) { animation-delay: 8s; }
+.banner ul li:nth-child(5) { animation-delay: 10s; }
+
+/* WORKS SECTION */
+.works{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background-color: var(--dark-theme);
+    overflow-x: hidden;
+}
+
+.works #short_videos{
+    display: flex;
+    flex-direction: row;
+    height: 25vh;
+}
+
+.works #short_videos .short_left{
+    width: 60%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    background-color: var(--bg-color-odd);
+    border-radius: var(--border-shape-odd);
+}
+
+.works #short_videos .short_left h2{
+    animation: left-ani 3s  forwards ease-in;
+}
+
+@keyframes left-ani{
+    0%{
+        opacity: 0;
+        transform: translateX(-80px);
+    }
+    100%{
+        opacity: 1;
+        transform: translateX(40px);
+    }
+}
+
+.works #short_videos .short_right{
+    width: 40%;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.works  .card_section{
+    width: 100%;
+    height: 50vh;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+.works  .card_section .card{
+    border-radius: 10px;
+    width: 200px;
+    height: 250px;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    z-index: 0;
+    text-align: center;
+    box-shadow: var(--card-shadow);
+    background-color: var(--card-color);
+}
+
+.card.active{
+    opacity: 1 !important;
+    z-index: 1 !important;
+}
+
+.buttons{
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: black;
+    color: white;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: 0.3s;
+    z-index: 2;
+}
+
+.buttons:hover{
+    opacity: 1;
+}
+
+.card_section .prev_btn{
+    left: 5vw;
+}
+
+.card_section .nxt_btn{
+    right: 5vw;
+}
+
+.works  .card_section .card video{
+    
+    width:100%;
+    height: 100%;
+    border-radius: 5px 5px 0 0;
+    /* border: 1px solid black; */
+    object-fit: cover;
+}
+
+.works  .card_section .card p{
+    font-weight: bold;
+}
+
+/* LONG VIDEO SECTION */
+.works #long_videos{
+    display: flex;
+    flex-direction: row;
+}
+
+.works #long_videos .long_left{
+    width: 60%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    background-color: var(--bg-color-even);
+    border-radius: var(--border-shape-even);
+}
+
+.works #long_videos .long_left h2{
+    animation: right-ani 3s  forwards ease-in;
+}
+
+@keyframes right-ani{
+    0%{
+        opacity: 0;
+        transform: translateX(80px);
+    }
+    100%{
+        opacity: 1;
+        transform: translateX(-40px);
+    }
+}
+
+.works #long_videos .long_right{
+    width: 40%;
+    position: relative;
+}
+
+/* GAMING VIDEOS */
+.works #gaming_videos{
+    display: flex;
+    flex-direction: row;
+}
+
+.works #gaming_videos .gaming_left{
+    width: 60%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    border-radius: var(--border-shape-odd);
+    background-color: var(--bg-color-odd);
+}
+
+.works #gaming_videos .gaming_left h2{
+    animation: left-ani 3s  forwards ease-in;
+}
+
+@keyframes left-ani{
+    0%{
+        opacity: 0;
+        transform: translateX(-80px);
+    }
+    100%{
+        opacity: 1;
+        transform: translateX(40px);
+    }
+}
+
+.works #gaming_videos .gaming_right{
+    width: 40%;
+    position: relative;
+}
+
+/* FOOTBALL VIDEOS */
+.works #football_videos{
+    display: flex;
+    flex-direction: row;
+}
+
+.works #football_videos .football_left{
+    width: 60%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    border-radius: var(--border-shape-even);
+    background-color: var(--bg-color-even);
+}
+
+.works #football_videos .football_left h2{
+    animation: right-ani 3s  forwards ease-in;
+}
+
+@keyframes right-ani{
+    0%{
+        opacity: 0;
+        transform: translateX(80px);
+    }
+    100%{
+        opacity: 1;
+        transform: translateX(-40px);
+    }
+}
+
+.works #football_videos .football_right{
+    width: 40%;
+    position: relative;
+}
+
+/* TESTIMONIAL SECTION */
+.testimonial{
+        background-color: #A35C7A;
+}
+
+.testimonial .testimonial_card_section{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    padding: 10px;
+    gap: 15px;
+}
+
+.testimonial .testimonial_card_section .testimonial_card{
+    padding: 10px;
+    width: 250px;
+    height: max-content;
+    border: 1px solid black;
+    border-radius: 10px;
+    box-shadow: 2px 2px 10px #16404D;
+    background-color: #FBF5DD;
+}
+
+.testimonial .testimonial_card_section .testimonial_card p.saying{
+    display: flex;
+    justify-content: start;
+    /* border: 1px solid black; */
+    font-size: calc(var(--large-font-size) - 5rem);
+    font-family: 'Times New Roman', Times, serif;  
+}
+
+.testimonial .testimonial_card_section .testimonial_card p.client{
+    display: flex;
+    justify-content: end;
+    font-family: "Felipa", serif;
+    font-weight: 700;
+    font-style: normal;
+}
+
+/* AWARDS SECTION */
+.awards{
+    padding: 10px;
+    background-color: #86A788;
+}
+
+.awards .awards_section{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    padding: 10px;
+    gap: 15px;
+}
+
+.awards .awards_section .awards_card{
+    width: 200px;
+    height: 250px;
+    /* border: 1px solid black; */
+    border-radius: 10px;
+    box-shadow: 2px 2px 10px black;
+    background-color: #F0BB78;
+    display: flex;
+    flex-direction:column;
+    justify-content: space-around;
+    align-items: center;
+    align-content: center;
+    font-size: calc(var(--large-font-size) - 5rem);
+    text-align: center;
+}
+
+.awards .awards_section .awards_card:hover{
+    animation:card-ani 0.2s forwards ease-in-out;
+}
+
+@keyframes card-ani{
+    0%{transform: scale(1);}
+    100%{transform: scale(1.05);}
+}
+
+.awards .awards_section .awards_card img{
+    width: 100px;
+    height: 100px;
+}
+
+/* CONTACT SECTION */
+.contact_section{
+    padding: 10px;
+    background-color: #E19898;
+}
+
+.contact_section .contact_buttons{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    align-content: center;
+    justify-content: center;
+    padding: 10px;
+    gap: 20px;
+}
+
+.contact_section .contact_buttons .buttons_icon{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    width: max-content;
+    height: 30px;
+    /* border: 1px solid black; */
+    gap: 10px;
+    background-color: var(--light-theme);
+    border-radius: 5px;
+    padding: 7px;
+}
+
+.contact_section .contact_buttons .buttons_icon:hover{
+    animation: button-up 0.1s forwards ease-in;
+}
+
+@keyframes button-up{
+    0%{transform: scale(1);}
+    100%{transform: scale(1.05);}
+}
+
+.contact_section .contact_buttons .buttons_icon img{
+    width:30px;
+    height: 30px;
+}
+
+.contact_section .contact_buttons .buttons_icon a{
+    font-weight: bold;
+    text-align: center;
+}
+
+/* FADING ANIMATION */
+.fade-section {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.fade-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* MEDIA QUERIES */
+@media (max-width:950px)
+{
+    .works .card_section{
+        height: 30vh;
+    }
+
+    .works #long_videos .long_left h2.heading{
+        position: relative;
+        left: 5vw;
+    }
+
+    .works #football_videos .football_left h2.heading{
+        position: relative;
+        left: 5vw;
+    }
+}
+@media (max-width:820px)
+{
+    .navbar ul li a{
+        font-size: calc(var(--large-font-size) - 5.5rem);
+        color: red;
+    }
+
+    .banner h1{
+        font-size: calc(var(--large-font-size) + 1rem);
+        position: absolute;
+        left: 20vw;
+    }
+
+    .banner p{
+        top: 40%;
+        left: 20%;
+    }
+}
+
+@media (max-width:620px)
+{
+    .banner h1{
+        position: absolute;
+        left: 10vw;
+    }
+}
+
+@media (max-width:550px)
+{
+    .navbar ul li a{
+        font-size: small;
+    }
+}
+
+@media (max-width:510px)
+{
+    .banner h1{
+        font-size: calc(var(--large-font-size));
+        position: absolute;
+        left: 5vw;
+    }
+
+    .banner p{
+        position: absolute;
+        left: 5%;
+    }
+}
+
+@media (max-width:455px)
+{
+    .navbar ul li a{
+        font-size: xx-small;
+    }
+
+    .banner h1{
+        font-size: calc(var(--large-font-size) - 1rem);
+        position: absolute;
+        top: 20vh;
+        left: 5vh;
+    }
+
+    .banner ul{
+        position: relative;
+        top: 52%;
+    }
+
+    .banner ul li{
+        font-size: calc(var(--large-font-size) - 4rem);
+    }
+
+    h1.section_heading{
+        font-size: calc(var(--large-font-size) - 4rem);
+    }
+
+    h2.heading{
+        font-size: calc(var(--large-font-size) - 4rem);
+        position: relative;
+        right: 10%;
+    }
+
+    .works #short_videos .short_left{
+        width: 45%;
+    }
+
+    .works #short_videos .short_right{
+        width: 48%;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .works .card_section{
+        width: 30vw;
+        height: 40vh;
+    }
+
+    .works .card_section .card{
+        width: 200px;
+        height: 220px;
+    }
+
+    .works .card_section button.prev_btn{
+        left: 0vw;
+    }
+
+    .works .card_section button.nxt_btn{
+        right: 0vw;
+    }
+
+    .works #long_videos{
+        height: 35vh;
+        /* border: 1px solid red; */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .works #long_videos .long_right{
+        display: flex;
+        justify-content: center;
+        position: relative;
+        width: 40%;
+    }
+
+    .works #long_videos .long_left{
+        width: 50%;
+    }
+
+    .works #long_videos .long_left h2.heading{
+        position: relative;
+        left: 10vw;
+        text-align: center;
+    }
+
+    /* FOOTBAL VIDEOS */
+    .works #football_videos{
+        height: 25vh;
+        /* border: 1px solid red; */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .works #football_videos .football_right{
+        display: flex;
+        justify-content: center;
+        position: relative;
+        width: 40%;
+    }
+
+    .works #football_videos .football_left{
+        width: 50%;
+    }
+
+    .works #football_videos .football_left h2.heading{
+        position: relative;
+        left: 10vw;
+        text-align: center;
+    }
+
+    /* AWARDS SECTION */
+    .awards{
+        padding: 10px;
+    }
+
+    .awards .awards_section .awards_card{
+        width: 150px;
+        height: 150px;
+    }
+
+    .awards .awards_section .awards_card p{
+        font-size: medium;
+    }
+
+    .awards .awards_section .awards_card img{
+        width: 50px;
+        height: 50px;
+    }
+    
+}
+
+@media (max-width:390px)
+{
+    .banner h1{
+        font-size:calc(var(--large-font-size) - 3rem)
+    }
+
+    .awards .awards_section .awards_card p{
+        font-size: small;
+        text-overflow: clip;
+        padding: 4px;
+    }
+}
